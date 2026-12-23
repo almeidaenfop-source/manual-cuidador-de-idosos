@@ -85,6 +85,16 @@ figcaption strong{color:var(--gold2)}
 .kititem.have{border-color:var(--ok)}
 .kititem.have .box{background:var(--ok);border-color:var(--ok);color:#fff}
 .kititem .why{color:var(--mut);font-size:.95rem}
+.kititem:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.routine-progress{border:2px solid var(--gold);background:rgba(220,186,122,.08);border-radius:14px;padding:14px 16px;margin:14px 0 18px}
+.routine-progress-head{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:baseline}
+.routine-progress-head strong{color:var(--gold2);font-size:1.08rem}
+#routineSaveState,#kitProgress{color:var(--mut);font-size:.95rem}
+.progress-track{height:14px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+#routineProgressBar{height:100%;width:0;background:linear-gradient(90deg,var(--ok),#67c98a);border-radius:999px;transition:width .25s ease}
+.period-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between;margin-top:20px}
+.period-head h3{margin:0}
+.period-count{color:var(--gold2);font-weight:800;font-size:.95rem}
 .tblwrap{margin:14px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
 table{width:100%;min-width:620px;border-collapse:collapse;font-size:1rem;overflow-wrap:normal;word-break:normal;hyphens:none}
 th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:normal;word-break:normal;hyphens:none}
@@ -182,16 +192,10 @@ a.num.call .callhint{color:var(--gold2);font-weight:900}
 .audiobook-sec audio{width:100%;margin:4px 0 16px}
 .audio-chapter{font-weight:800;color:#fff}
 .search-hit{outline:3px solid var(--gold);outline-offset:5px;border-radius:8px}
-h2,h3,section,.situation,#audiobook,#zlq-calc{scroll-margin-top:150px}
+h2,h3,section,.situation,#audiobook{scroll-margin-top:150px}
 /* Audiobook discreto por capitulo: nao domina a abertura */
 .audiobar{margin:10px 0 14px}
 .audiobtn{flex:0 1 auto;min-height:52px;padding:10px 18px;font-size:1rem;background:transparent;color:var(--gold2);border:2px solid var(--gold);box-shadow:none}
-.zlq{border:2px solid var(--gold);background:rgba(220,186,122,.08);border-radius:14px;padding:16px 18px;margin:16px 0}
-.zlq label{display:block;font-weight:800;color:#fff;margin:12px 0 4px}
-.zlq input{width:100%;min-height:54px;background:var(--bg2);border:2px solid var(--line);border-radius:12px;color:var(--txt);padding:12px 14px;font:inherit;font-size:1.1rem}
-.zlq input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-.zlq-result{font-size:1.15rem;font-weight:800;color:var(--gold2);margin-top:14px}
-.zlq-result:empty{margin-top:0}
 </style>
 </head>
 <body>
@@ -258,26 +262,30 @@ h2,h3,section,.situation,#audiobook,#zlq-calc{scroll-margin-top:150px}
 
   <section class="ch" id="op-rotina">
     <h2>Rotina diária — checklist marcável</h2>
-    <p>Toque em cada item ao concluir. A marcação vale para esta tela, durante o plantão; o registro permanente vai para o caderno de cuidados da casa.</p>
-    <h3>Manhã</h3>
-    <button class="kititem"><span class="box"></span><span><strong>Acordar sem pressa:</strong> sentar na cama, esperar 1 minuto, só depois levantar <span class="why">— evita a queda por pressão baixa ao levantar.</span></span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Observar como acordou:</strong> orientado, fala normal, força dos dois lados, dor, sono <span class="why">— mudança súbita é sinal de alerta.</span></span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Higiene:</strong> banho ou higiene no leito, boca, troca de fralda/roupa, pele conferida</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Café da manhã sentado</strong> a 90°, com calma, observando tosse ou engasgo</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Medicamentos da manhã</strong> conferidos na prescrição e registrados</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Água oferecida</strong> e copo ao alcance, se não houver restrição de líquidos</span></button>
-    <h3>Tarde</h3>
-    <button class="kititem"><span class="box"></span><span><strong>Movimento:</strong> caminhada, exercícios orientados ou sair da cama para a poltrona</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Almoço e hidratação</strong> registrados (quanto comeu e bebeu)</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Troca de fralda e inspeção da pele</strong> nas áreas de pressão (sacro, calcanhares, quadril)</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Sinais vitais</strong> se houver orientação: pressão, temperatura, glicemia, saturação</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Estímulo e companhia:</strong> conversa, música, leitura, luz do dia, óculos e aparelho auditivo no lugar</span></button>
-    <h3>Noite</h3>
-    <button class="kititem"><span class="box"></span><span><strong>Jantar leve</strong> e medicamentos da noite registrados</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Higiene da noite:</strong> boca, troca de fralda, pijama, pele hidratada</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Ambiente seguro:</strong> luz de vigia, caminho livre até o banheiro, andador/bengala ao alcance, campainha na cabeceira</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Posição na cama</strong> confortável, calcanhares livres, grade conforme orientação</span></button>
-    <button class="kititem"><span class="box"></span><span><strong>Passagem de plantão / recado à família:</strong> como foi o dia, o que mudou, o que observar</span></button>
+    <p>Toque em cada item ao concluir. As marcações ficam <strong>salvas neste aparelho durante o dia de hoje</strong> — pode fechar e reabrir o manual que a rotina continua marcada. Amanhã, ela começa limpa sozinha. O registro permanente continua sendo o caderno de cuidados da casa.</p>
+    <div class="routine-progress" aria-live="polite">
+      <div class="routine-progress-head"><strong id="routineProgressText">Rotina de hoje: 0 de 16</strong><span id="routineSaveState">Salvamento neste aparelho</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Progresso da rotina de hoje" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" id="routineProgressTrack"><div id="routineProgressBar"></div></div>
+    </div>
+    <div class="period-head"><h3>☀️ Manhã</h3><span class="period-count" data-period-count="manha">0 de 6</span></div>
+    <button type="button" class="kititem" data-period="manha" data-check-id="acordar-sem-pressa" aria-pressed="false"><span class="box"></span><span><strong>Acordar sem pressa:</strong> sentar na cama, esperar 1 minuto, só depois levantar <span class="why">— evita a queda por pressão baixa ao levantar.</span></span></button>
+    <button type="button" class="kititem" data-period="manha" data-check-id="observar-como-acordou" aria-pressed="false"><span class="box"></span><span><strong>Observar como acordou:</strong> orientado, fala normal, força dos dois lados, dor, sono <span class="why">— mudança súbita é sinal de alerta.</span></span></button>
+    <button type="button" class="kititem" data-period="manha" data-check-id="higiene-manha" aria-pressed="false"><span class="box"></span><span><strong>Higiene:</strong> banho ou higiene no leito, boca, troca de fralda/roupa, pele conferida</span></button>
+    <button type="button" class="kititem" data-period="manha" data-check-id="cafe-da-manha" aria-pressed="false"><span class="box"></span><span><strong>Café da manhã sentado</strong> a 90°, com calma, observando tosse ou engasgo</span></button>
+    <button type="button" class="kititem" data-period="manha" data-check-id="medicamentos-manha" aria-pressed="false"><span class="box"></span><span><strong>Medicamentos da manhã</strong> conferidos na prescrição e registrados</span></button>
+    <button type="button" class="kititem" data-period="manha" data-check-id="agua-manha" aria-pressed="false"><span class="box"></span><span><strong>Água oferecida</strong> e copo ao alcance, se não houver restrição de líquidos</span></button>
+    <div class="period-head"><h3>🌤️ Tarde</h3><span class="period-count" data-period-count="tarde">0 de 5</span></div>
+    <button type="button" class="kititem" data-period="tarde" data-check-id="movimento-tarde" aria-pressed="false"><span class="box"></span><span><strong>Movimento:</strong> caminhada, exercícios orientados ou sair da cama para a poltrona</span></button>
+    <button type="button" class="kititem" data-period="tarde" data-check-id="almoco-hidratacao" aria-pressed="false"><span class="box"></span><span><strong>Almoço e hidratação</strong> registrados (quanto comeu e bebeu)</span></button>
+    <button type="button" class="kititem" data-period="tarde" data-check-id="fralda-pele-tarde" aria-pressed="false"><span class="box"></span><span><strong>Troca de fralda e inspeção da pele</strong> nas áreas de pressão (sacro, calcanhares, quadril)</span></button>
+    <button type="button" class="kititem" data-period="tarde" data-check-id="sinais-vitais-tarde" aria-pressed="false"><span class="box"></span><span><strong>Sinais vitais</strong> se houver orientação: pressão, temperatura, glicemia, saturação</span></button>
+    <button type="button" class="kititem" data-period="tarde" data-check-id="estimulo-companhia" aria-pressed="false"><span class="box"></span><span><strong>Estímulo e companhia:</strong> conversa, música, leitura, luz do dia, óculos e aparelho auditivo no lugar</span></button>
+    <div class="period-head"><h3>🌙 Noite</h3><span class="period-count" data-period-count="noite">0 de 5</span></div>
+    <button type="button" class="kititem" data-period="noite" data-check-id="jantar-medicamentos-noite" aria-pressed="false"><span class="box"></span><span><strong>Jantar leve</strong> e medicamentos da noite registrados</span></button>
+    <button type="button" class="kititem" data-period="noite" data-check-id="higiene-noite" aria-pressed="false"><span class="box"></span><span><strong>Higiene da noite:</strong> boca, troca de fralda, pijama, pele hidratada</span></button>
+    <button type="button" class="kititem" data-period="noite" data-check-id="ambiente-seguro-noite" aria-pressed="false"><span class="box"></span><span><strong>Ambiente seguro:</strong> luz de vigia, caminho livre até o banheiro, andador/bengala ao alcance, campainha na cabeceira</span></button>
+    <button type="button" class="kititem" data-period="noite" data-check-id="posicao-cama" aria-pressed="false"><span class="box"></span><span><strong>Posição na cama</strong> confortável, calcanhares livres, grade conforme orientação</span></button>
+    <button type="button" class="kititem" data-period="noite" data-check-id="passagem-plantao" aria-pressed="false"><span class="box"></span><span><strong>Passagem de plantão / recado à família:</strong> como foi o dia, o que mudou, o que observar</span></button>
     <div class="row"><button class="btn ghost small" id="checkReset">Desmarcar rotina</button></div>
   </section>
 
@@ -748,10 +756,11 @@ h2,h3,section,.situation,#audiobook,#zlq-calc{scroll-margin-top:150px}
 
 <!-- ============ KITS ============ -->
 <div class="panel" id="panel-kit">
-  <div class="alert"><strong>Como usar:</strong> toque nos itens que a casa já tem e monte a lista do que falta. Confira validade mensalmente e reponha o que foi usado — kit desfalcado só aparece na emergência.</div>
+  <div class="alert"><strong>Como usar:</strong> toque nos itens que a casa já tem e monte a lista do que falta. Confira validade mensalmente e reponha o que foi usado — kit desfalcado só aparece na emergência. As marcações do kit também ficam salvas neste aparelho.</div>
 
   <section class="ch">
     <h2>Kit domiciliar do cuidador</h2>
+    <p id="kitProgress" aria-live="polite">Kit marcado: 0 itens</p>
     <h3>Medição e monitoramento</h3>
     <button class="kititem"><span class="box"></span><span><strong>Termômetro digital</strong> <span class="why">— febre no idoso pode ser discreta; medir é decidir melhor. Pilha reserva junto.</span></span></button>
     <button class="kititem"><span class="box"></span><span><strong>Aparelho de pressão automático de braço</strong> <span class="why">— manguito do tamanho do braço; aparelho de pulso erra mais. Conferir calibração conforme fabricante.</span></span></button>
@@ -895,21 +904,93 @@ h2,h3,section,.situation,#audiobook,#zlq-calc{scroll-margin-top:150px}
   if(fr)fr.addEventListener('click',function(){
     document.querySelectorAll('.flowstep.done').forEach(function(s){s.classList.remove('done');});
   });
-  document.querySelectorAll('.kititem').forEach(function(k){
-    k.addEventListener('click',function(){
-      k.classList.toggle('have');
-      k.querySelector('.box').textContent=k.classList.contains('have')?'✓':'';
-    });
-  });
-  function unmark(scope){
-    document.querySelectorAll(scope+' .kititem.have').forEach(function(k){
-      k.classList.remove('have');k.querySelector('.box').textContent='';
-    });
+  /* Checklists interativos com salvamento no aparelho (localStorage).
+     Rotina manhã/tarde/noite: vale só para o dia de hoje (data local);
+     ao virar o dia, começa limpa. Kit: fica salvo até desmarcar.
+     Se o aparelho bloquear o salvamento, as marcações valem nesta tela. */
+  var ROUTINE_KEY='cuidador-rotina-v1', KIT_KEY='cuidador-kit-v1';
+  function todayKey(){
+    var d=new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   }
+  function storeGet(key){
+    try{var raw=localStorage.getItem(key);return raw?JSON.parse(raw):null;}catch(e){return null;}
+  }
+  function storeSet(key,value){
+    try{localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){return false;}
+  }
+  function setChecked(k,on){
+    k.classList.toggle('have',!!on);
+    k.setAttribute('aria-pressed',on?'true':'false');
+    var box=k.querySelector('.box'); if(box)box.textContent=on?'✓':'';
+  }
+  var routineItems=Array.prototype.slice.call(document.querySelectorAll('#op-rotina .kititem'));
+  var kitItems=Array.prototype.slice.call(document.querySelectorAll('#panel-kit .kititem'));
+  kitItems.forEach(function(k,i){
+    k.setAttribute('type','button');
+    if(!k.getAttribute('data-check-id'))k.setAttribute('data-check-id','kit-'+(i+1));
+    k.setAttribute('aria-pressed','false');
+  });
+  var saveState=document.getElementById('routineSaveState');
+  function updateRoutineProgress(saved){
+    var done=routineItems.filter(function(k){return k.classList.contains('have');}).length;
+    var total=routineItems.length;
+    var txt=document.getElementById('routineProgressText');
+    if(txt)txt.textContent='Rotina de hoje: '+done+' de '+total+(done===total&&total?' — dia completo ✓':'');
+    var bar=document.getElementById('routineProgressBar');
+    if(bar)bar.style.width=(total?Math.round(done*100/total):0)+'%';
+    var track=document.getElementById('routineProgressTrack');
+    if(track){track.setAttribute('aria-valuemax',String(total));track.setAttribute('aria-valuenow',String(done));}
+    document.querySelectorAll('[data-period-count]').forEach(function(el){
+      var period=el.getAttribute('data-period-count');
+      var items=routineItems.filter(function(k){return k.getAttribute('data-period')===period;});
+      var d=items.filter(function(k){return k.classList.contains('have');}).length;
+      el.textContent=d+' de '+items.length+(d===items.length&&items.length?' ✓':'');
+    });
+    if(saveState&&typeof saved==='boolean'){
+      saveState.textContent=saved?'✓ Salvo neste aparelho — vale para hoje':'Salvamento bloqueado neste aparelho — vale só nesta tela';
+    }
+  }
+  function saveRoutine(){
+    var done=routineItems.filter(function(k){return k.classList.contains('have');})
+      .map(function(k){return k.getAttribute('data-check-id');});
+    updateRoutineProgress(storeSet(ROUTINE_KEY,{date:todayKey(),done:done}));
+  }
+  function updateKitProgress(saved){
+    var done=kitItems.filter(function(k){return k.classList.contains('have');}).length;
+    var el=document.getElementById('kitProgress');
+    if(el)el.textContent='Kit marcado: '+done+' de '+kitItems.length+' itens'+(saved===false?' — salvamento bloqueado, vale só nesta tela':' — salvo neste aparelho');
+  }
+  function saveKit(){
+    var done=kitItems.filter(function(k){return k.classList.contains('have');})
+      .map(function(k){return k.getAttribute('data-check-id');});
+    updateKitProgress(storeSet(KIT_KEY,{done:done}));
+  }
+  /* Restaura o que já estava marcado */
+  var savedRoutine=storeGet(ROUTINE_KEY);
+  if(savedRoutine&&savedRoutine.date===todayKey()&&Array.isArray(savedRoutine.done)){
+    routineItems.forEach(function(k){setChecked(k,savedRoutine.done.indexOf(k.getAttribute('data-check-id'))>=0);});
+  }
+  var savedKit=storeGet(KIT_KEY);
+  if(savedKit&&Array.isArray(savedKit.done)){
+    kitItems.forEach(function(k){setChecked(k,savedKit.done.indexOf(k.getAttribute('data-check-id'))>=0);});
+  }
+  updateRoutineProgress();
+  updateKitProgress();
+  routineItems.forEach(function(k){
+    k.addEventListener('click',function(){setChecked(k,!k.classList.contains('have'));saveRoutine();});
+  });
+  kitItems.forEach(function(k){
+    k.addEventListener('click',function(){setChecked(k,!k.classList.contains('have'));saveKit();});
+  });
   var cr=document.getElementById('checkReset');
-  if(cr)cr.addEventListener('click',function(){unmark('#op-rotina');});
+  if(cr)cr.addEventListener('click',function(){
+    routineItems.forEach(function(k){setChecked(k,false);});saveRoutine();
+  });
   var kr=document.getElementById('kitReset');
-  if(kr)kr.addEventListener('click',function(){unmark('#panel-kit');});
+  if(kr)kr.addEventListener('click',function(){
+    kitItems.forEach(function(k){setChecked(k,false);});saveKit();
+  });
   var answered={},correct=0,total=document.querySelectorAll('.quiz .q').length;
   document.querySelectorAll('.quiz .q').forEach(function(q,qi){
     var right=parseInt(q.getAttribute('data-right'),10);
@@ -1595,30 +1676,6 @@ document.addEventListener('play',function(e){
   document.querySelectorAll('audio').forEach(function(a){if(a!==e.target&&!a.paused)a.pause();});
 },true);
 /* Calculadora de zona livre de queda (NR-35), quando presente */
-var zlqBtn=document.getElementById('zlqCalc');
-if(zlqBtn){
-  var fmt=function(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});};
-  var num=function(id){var el=document.getElementById(id);if(!el||!el.value.trim())return NaN;return parseFloat(el.value.replace(',','.'));};
-  var calc=function(showError){
-    var L=num('zlqL'),A=num('zlqA'),H=num('zlqH'),M=num('zlqM'),D=num('zlqD');
-    var res=document.getElementById('zlqResult');
-    if(!(L>0)||!(A>=0)||!(H>0)||!(M>=0)){
-      res.textContent=showError?'Preencha comprimento, abertura do absorvedor, distância do engate aos pés e margem de segurança com os valores do fabricante/procedimento.':'';
-      return;
-    }
-    var need=L+A+H+M;
-    var txt='Zona livre de queda necessária (abaixo do ponto de ancoragem): '+fmt(need)+' m  =  '+fmt(L)+' + '+fmt(A)+' + '+fmt(H)+' + '+fmt(M)+' m.';
-    if(D>0){
-      txt+=D>=need?' Altura disponível de '+fmt(D)+' m: sobram '+fmt(D-need)+' m nesta conta — confira ainda pêndulo, alongamento e o manual do fabricante.'
-                   :' Altura disponível de '+fmt(D)+' m: FALTAM '+fmt(need-D)+' m — não inicie com retenção nesta configuração; reveja ancoragem, elemento de ligação ou estratégia na análise de risco.';
-    }
-    res.textContent=txt;
-  };
-  zlqBtn.addEventListener('click',function(){calc(true);});
-  ['zlqL','zlqA','zlqH','zlqM','zlqD'].forEach(function(id){
-    var el=document.getElementById(id);if(el)el.addEventListener('input',function(){calc(false);});
-  });
-}
 })();
 </script>
 </body>
